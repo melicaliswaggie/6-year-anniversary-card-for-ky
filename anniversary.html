@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Universe - Level 6</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;700&display=swap');
+
+        :root {
+            --bg-dark: #0b0c16;
+            --accent-pink: #ff4081;
+            --accent-purple: #7c4dff;
+            --accent-yellow: #ffd54f;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Press Start 2P', cursive;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+            color: white;
+        }
+
+        /* Ambient Animated Starfield Background */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #ff80ab, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ffd54f, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 230px 190px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            z-index: 1;
+            opacity: 0.65;
+            animation: starsMove 90s linear infinite;
+        }
+
+        @keyframes starsMove {
+            from { background-position: 0 0; }
+            to { background-position: -600px 600px; }
+        }
+
+        /* Top Persistent Navigation Bar */
+        #top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 55px;
+            background: rgba(10, 12, 25, 0.95);
+            border-bottom: 3px solid var(--accent-purple);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        .nav-title {
+            font-size: 0.72rem;
+            color: var(--accent-yellow);
+            text-shadow: 2px 2px #000;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #1e2238;
+            border: 2px solid #3f4770;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.52rem;
+            padding: 8px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--accent-purple);
+            border-color: var(--accent-pink);
+            transform: translateY(-2px);
+        }
+
+        /* Master Scene Container */
+        .scene {
+            position: absolute;
+            top: 55px;
+            left: 0;
+            width: 100%;
+            height: calc(100% - 55px);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .scene.active {
+            display: flex;
+        }
+
+        /* General Pixel Buttons */
+        .pixel-btn-lg {
+            background: #ff4081;
+            border: 4px solid #b2104e;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.85rem;
+            padding: 15px 28px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #800a37;
+            transition: all 0.15s ease;
+            margin-top: 16px;
+        }
+
+        .pixel-btn-lg:hover {
+            background: #ff669a;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #800a37;
+        }
+
+        .pixel-btn-lg:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #800a37;
+        }
+
+        .pixel-btn-secondary {
+            background: #28305a;
+            border: 3px solid #5c6bc0;
+            box-shadow: 0 5px 0 #181d38;
+            font-size: 0.7rem;
+            padding: 12px 20px;
+        }
+
+        .pixel-btn-secondary:hover {
+            background: #39447a;
+            box-shadow: 0 7px 0 #181d38;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        /* === SCENE 1: INTRO === */
+        .title-badge {
+            background: rgba(255, 64, 129, 0.2);
+            border: 2px dashed var(--accent-pink);
+            padding: 8px 16px;
+            font-size: 0.65rem;
+            color: var(--accent-yellow);
+            margin-bottom: 14px;
+            border-radius: 20px;
+        }
+
+        h1.main-heading {
+            font-size: 1.55rem;
+            text-shadow: 3px 3px 0px var(--accent-purple), 6px 6px 0px #000;
+            margin: 0 0 12px 0;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .hero-couple-wrapper {
+            position: relative;
+            margin: 14px 0;
+            width: 260px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-couple-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.8));
+            animation: coupleFloat 3.5s ease-in-out infinite;
+        }
+
+        @keyframes coupleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        /* === SCENE 2: MEMORY MAP === */
+        .map-wrapper {
+            position: relative;
+            width: 92%;
+            max-width: 920px;
+            background: rgba(18, 22, 45, 0.88);
+            border: 4px solid var(--accent-purple);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            padding: 28px 20px;
+            box-shadow: inset 0 0 40px rgba(124, 77, 255, 0.3);
+        }
+
+        .timeline-path {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            width: 100%;
+            margin: 18px 0 24px 0;
+        }
+
+        .star-checkpoint {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .star-checkpoint:hover {
+            transform: scale(1.14) translateY(-5px);
+        }
+
+        .star-icon-container {
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .star-icon-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        .star-label {
+            font-size: 0.55rem;
+            margin-top: 10px;
+            color: var(--accent-yellow);
+            text-shadow: 1px 1px #000;
+        }
+
+        /* === SCENE 3: MEMORY ROOM (COZY VISUAL ROOM) === */
+        .room-container {
+            position: relative;
+            width: 92%;
+            max-width: 900px;
+            height: 460px;
+            background: #231b34;
+            border: 6px solid #483460;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .room-wallpaper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 305px;
+            background: linear-gradient(180deg, #2b2140 0%, #362952 100%);
+            border-bottom: 8px solid #191226;
+        }
+
+        .room-floor {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 155px;
+            background: repeating-linear-gradient(90deg, #4a3425, #4a3425 40px, #3d2a1d 40px, #3d2a1d 42px);
+        }
+
+        .room-rug {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 76px;
+            background: #8e24aa;
+            border: 4px solid #ab47bc;
+            border-radius: 40px;
+        }
+
+        .room-desk {
+            position: absolute;
+            bottom: 58px;
+            left: 60px;
+            width: 240px;
+            height: 105px;
+            background: #5d4037;
+            border: 4px solid #3e2723;
+            border-radius: 4px;
+        }
+
+        .room-bookshelf {
+            position: absolute;
+            bottom: 78px;
+            right: 60px;
+            width: 185px;
+            height: 250px;
+            background: #4e342e;
+            border: 4px solid #271c19;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            padding: 10px;
+        }
+
+        .shelf-line {
+            height: 8px;
+            background: #271c19;
+            width: 100%;
+        }
+
+        .room-board {
+            position: absolute;
+            top: 38px;
+            left: 360px;
+            width: 165px;
+            height: 108px;
+            background: #8d6e63;
+            border: 4px solid #4e342e;
+        }
+
+        .interactive-item {
+            position: absolute;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+
+        .interactive-item img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        .interactive-item:hover {
+            transform: scale(1.18) translateY(-4px);
+            filter: drop-shadow(0 0 10px var(--accent-yellow));
+        }
+
+        .item-tag {
+            font-size: 0.45rem;
+            background: rgba(0,0,0,0.88);
+            color: var(--accent-yellow);
+            padding: 4px 6px;
+            border-radius: 3px;
+            margin-top: 4px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .interactive-item.collected .item-tag {
+            color: #76ff03;
+        }
+
+        /* 6 Items in the room */
+        #item-food { top: 215px; left: 108px; width: 66px; height: 64px; }
+        #item-vinyl { bottom: 175px; right: 92px; width: 68px; height: 68px; }
+        #item-ticket { top: 56px; left: 396px; width: 92px; height: 64px; }
+        #item-camera { top: 86px; right: 106px; width: 64px; height: 58px; }
+        #item-books { top: 170px; right: 110px; width: 70px; height: 58px; }
+        #item-shoes { bottom: 28px; left: 415px; width: 78px; height: 56px; }
+
+        .room-tracker {
+            font-size: 0.65rem;
+            color: var(--accent-yellow);
+            margin-bottom: 10px;
+        }
+
+        /* === SCRAPBOOK MODAL === */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 7, 15, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .scrapbook-card {
+            width: 90%;
+            max-width: 650px;
+            background: #181c33;
+            border: 4px solid var(--accent-pink);
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4081;
+            border: none;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .scrapbook-header {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.82rem;
+            color: var(--accent-yellow);
+            margin-bottom: 12px;
+            padding-right: 40px;
+            line-height: 1.4;
+        }
+
+        .scrapbook-date {
+            font-size: 0.88rem;
+            color: #ff80ab;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .scrapbook-photo-frame {
+            width: 100%;
+            height: 250px;
+            background: #0d1021;
+            border: 2px dashed #3f4770;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .scrapbook-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .scrapbook-caption {
+            font-size: 1rem;
+            line-height: 1.55;
+            color: #e0e6ed;
+        }
+
+        /* === SCENE 4: FINAL LETTER === */
+        .letter-container {
+            width: 90%;
+            max-width: 680px;
+            background: #fffdf0;
+            color: #2c2c2c;
+            border: 6px solid #e0c9a6;
+            border-radius: 8px;
+            padding: 32px;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .letter-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.95rem;
+            color: #880e4f;
+            margin-bottom: 22px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .letter-signature {
+            margin-top: 24px;
+            text-align: right;
+            font-weight: 700;
+            color: #880e4f;
+        }
+
+        @media (max-width: 768px) {
+            h1.main-heading { font-size: 1.1rem; }
+            .timeline-path { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+            .room-container { height: 420px; }
+            .interactive-item { transform: scale(0.85); }
+            .nav-title { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="starfield"></div>
+
+    <!-- Top Navigation Bar (click back and forth between any page anytime) -->
+    <div id="top-nav">
+        <div class="nav-title">OUR LITTLE UNIVERSE</div>
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="switchScene('intro')">1. INTRO</button>
+            <button class="nav-btn" onclick="switchScene('map')">2. MAP</button>
+            <button class="nav-btn" onclick="switchScene('room')">3. ROOM</button>
+            <button class="nav-btn" onclick="switchScene('letter')">4. LETTER</button>
+        </div>
+    </div>
+
+    <!-- === SCENE 1: INTRO === -->
+    <div id="scene-intro" class="scene active">
+        <div class="title-badge">LEVEL 6: UNLOCKED</div>
+        <h1 class="main-heading">OUR LITTLE UNIVERSE</h1>
+
+        <div class="hero-couple-wrapper">
+            <img class="hero-couple-img" src="assets/couple_main.png" alt="Pixel Couple Sprite"
+                 onerror="this.src='https://placehold.co/260x260/1a1c3b/ffd54f?text=Pixel+Couple'">
+        </div>
+
+        <button class="pixel-btn-lg" onclick="switchScene('map')">ENTER WORLD</button>
+    </div>
+
+    <!-- === SCENE 2: MEMORY MAP === -->
+    <div id="scene-map" class="scene">
+        <h1 class="main-heading" style="font-size: 1.2rem;">THE MEMORY TIMELINE</h1>
+
+        <div class="map-wrapper">
+            <div class="timeline-path">
+                <div class="star-checkpoint" onclick="openScrapbook(0)">
+                    <div class="star-icon-container">
+                        <img src="assets/star1.png" alt="Year 1 Star" onerror="this.src='https://placehold.co/72x72/7c4dff/ffffff?text=Y1'">
+                    </div>
+                    <div class="star-label">YEAR 1</div>
+                </div>
+
+                <div class="star-checkpoint" onclick="openScrapbook(1)">
+                    <div class="star-icon-container">
+                        <img src="assets/star2.png" alt="Year 2 Star" onerror="this.src='https://placehold.co/72x72/7c4dff/ffffff?text=Y2'">
+                    </div>
+                    <div class="star-label">YEAR 2</div>
+                </div>
+
+                <div class="star-checkpoint" onclick="openScrapbook(2)">
+                    <div class="star-icon-container">
+                        <img src="assets/star3.png" alt="Year 3 Star" onerror="this.src='https://placehold.co/72x72/7c4dff/ffffff?text=Y3'">
+                    </div>
+                    <div class="star-label">YEAR 3</div>
+                </div>
+
+                <div class="star-checkpoint" onclick="openScrapbook(3)">
+                    <div class="star-icon-container">
+                        <img src="assets/star4.png" alt="Year 4 Star" onerror="this.src='https://placehold.co/72x72/7c4dff/ffffff?text=Y4'">
+                    </div>
+                    <div class="star-label">YEAR 4</div>
+                </div>
+
+                <div class="star-checkpoint" onclick="openScrapbook(4)">
+                    <div class="star-icon-container">
+                        <img src="assets/star5.png" alt="Year 5 Star" onerror="this.src='https://placehold.co/72x72/7c4dff/ffffff?text=Y5'">
+                    </div>
+                    <div class="star-label">YEAR 5</div>
+                </div>
+
+                <div class="star-checkpoint" onclick="openScrapbook(5)">
+                    <div class="star-icon-container">
+                        <img src="assets/star6.png" alt="Year 6 Star" onerror="this.src='https://placehold.co/72x72/7c4dff/ffffff?text=Y6'">
+                    </div>
+                    <div class="star-label">YEAR 6</div>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="pixel-btn-lg pixel-btn-secondary" onclick="switchScene('intro')">← BACK TO INTRO</button>
+                <button class="pixel-btn-lg" onclick="switchScene('room')">MEMORY ROOM →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- === SCENE 3: MEMORY ROOM === -->
+    <div id="scene-room" class="scene">
+        <div class="room-tracker">ITEMS DISCOVERED: <span id="found-count">0</span> / 6</div>
+
+        <div class="room-container">
+            <div class="room-wallpaper"></div>
+            <div class="room-floor"></div>
+            <div class="room-rug"></div>
+            <div class="room-desk"></div>
+
+            <div class="room-bookshelf">
+                <div class="shelf-line"></div>
+                <div class="shelf-line"></div>
+            </div>
+            <div class="room-board"></div>
+
+            <!-- 1. FOOD -->
+            <div id="item-food" class="interactive-item" onclick="clickRoomItem('food')">
+                <img src="assets/item_food.png" alt="Food" onerror="this.src='https://placehold.co/66x64/ff4081/ffffff?text=FOOD'">
+                <div class="item-tag">FOOD</div>
+            </div>
+
+            <!-- 2. VINYL -->
+            <div id="item-vinyl" class="interactive-item" onclick="clickRoomItem('vinyl')">
+                <img src="assets/item_vinyl.png" alt="Vinyl" onerror="this.src='https://placehold.co/68x68/7c4dff/ffffff?text=VINYL'">
+                <div class="item-tag">VINYL</div>
+            </div>
+
+            <!-- 3. PLANE TICKET -->
+            <div id="item-ticket" class="interactive-item" onclick="clickRoomItem('ticket')">
+                <img src="assets/item_ticket.png" alt="Plane Ticket" onerror="this.src='https://placehold.co/92x64/ffd54f/000000?text=TICKET'">
+                <div class="item-tag">TICKET</div>
+            </div>
+
+            <!-- 4. CAMERA -->
+            <div id="item-camera" class="interactive-item" onclick="clickRoomItem('camera')">
+                <img src="assets/item_camera.png" alt="Camera" onerror="this.src='https://placehold.co/64x58/00e676/ffffff?text=CAMERA'">
+                <div class="item-tag">CAMERA</div>
+            </div>
+
+            <!-- 5. BOOKS -->
+            <div id="item-books" class="interactive-item" onclick="clickRoomItem('books')">
+                <img src="assets/item_books.png" alt="Books" onerror="this.src='https://placehold.co/70x58/ff9100/ffffff?text=BOOKS'">
+                <div class="item-tag">BOOKS</div>
+            </div>
+
+            <!-- 6. RUNNING SHOES -->
+            <div id="item-shoes" class="interactive-item" onclick="clickRoomItem('shoes')">
+                <img src="assets/item_shoes.png" alt="Running Shoes" onerror="this.src='https://placehold.co/78x56/29b6f6/ffffff?text=SHOES'">
+                <div class="item-tag">SHOES</div>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="pixel-btn-lg pixel-btn-secondary" onclick="switchScene('map')">← BACK TO MAP</button>
+            <button id="room-to-letter-btn" class="pixel-btn-lg" style="display: none;" onclick="switchScene('letter')">OPEN FINAL LETTER →</button>
+            <button class="pixel-btn-lg pixel-btn-secondary" onclick="switchScene('letter')">SKIP TO LETTER</button>
+        </div>
+    </div>
+
+    <!-- === SCENE 4: FINAL LETTER === -->
+    <div id="scene-letter" class="scene">
+        <div class="letter-container">
+            <div class="letter-title">HAPPY 6TH ANNIVERSARY!</div>
+
+            <!-- EDIT YOUR FINAL LETTER PARAGRAPHS BELOW -->
+            <p>Dearest bubba Ken Yi</p>
+
+            <p>Can you believe we've unlocked Year 6 already? I think we've grown so much as a couple and gone through many good and bad times. I am really excited for us to build a life of our own soon!</p>
+
+            <p>Thank you for six incredible years of loving me, even though I can be such a bratty little ratty sometimes.I hope you know that I'll always be there for you and to be your biggest cheerleader in life. </p>
+
+            <div class="letter-signature">
+                With all my love,<br>
+                Melissa Chua KT❤️
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="pixel-btn-lg pixel-btn-secondary" onclick="switchScene('room')">← BACK TO ROOM</button>
+            <button class="pixel-btn-lg" onclick="switchScene('intro')">BACK TO TITLE</button>
+        </div>
+    </div>
+
+    <!-- Shared Scrapbook / Item Popup Modal -->
+    <div id="modal" class="modal-overlay" onclick="if(event.target === this) closeModal()">
+        <div class="scrapbook-card">
+            <button class="modal-close-btn" onclick="closeModal()">X</button>
+            <div id="modal-title" class="scrapbook-header">MEMORY TITLE</div>
+            <div id="modal-date" class="scrapbook-date">DATE / YEAR</div>
+
+            <div class="scrapbook-photo-frame">
+                <img id="modal-img" src="" alt="Memory Photo">
+            </div>
+
+            <div id="modal-caption" class="scrapbook-caption">Caption text goes here...</div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           EDIT YOUR MEMORIES, PHOTOS, DATES & CAPTIONS HERE
+           ========================================================================== */
+
+        // YEAR 1 TO YEAR 6 SCRAPBOOK DATA
+        const TIMELINE_DATA = [
+            {
+                title: "YEAR 1: THE BEGINNING",
+                date: "First Year Together",
+                photo: "assets/year1.jpg",
+                caption: "This was our 2nd time together at Christmas Wonderland but as an official couple!"
+            },
+            {
+                title: "YEAR 2: FIRST BIG ADVENTURE",
+                date: "Second Year Milestone",
+                photo: "assets/year2.jpg",
+                caption: "2022 was the year we first travelled together, to Penang!"
+            },
+            {
+                title: "YEAR 3: COZY ROUTINES",
+                date: "Third Year Memories",
+                photo: "assets/year3.jpg",
+                caption: "The year we got our Havelock hillside home together"
+            },
+            {
+                title: "YEAR 4: NEW CHAPTERS",
+                date: "Fourth Year Milestone",
+                photo: "assets/year4.jpg",
+                caption: "We got to visit many different countries together and experience the world."
+            },
+            {
+                title: "YEAR 5: GROWING TOGETHER",
+                date: "Fifth Year Memories",
+                photo: "assets/year5.jpg",
+                caption: "Us visiting Shanghai which we both loved and I hope we can go there again!"
+            },
+            {
+                title: "YEAR 6: LEVEL 6 UNLOCKED!",
+                date: "6th Anniversary",
+                photo: "assets/year6.jpg",
+                caption: "Six whole years! Happy 6th Anniversary bubba"
+            }
+        ];
+
+        // 6 MEMORY ROOM ITEMS DATA (Food, Vinyl, Ticket, Camera, Books, Shoes)
+        const ROOM_ITEMS = {
+            food: {
+                title: "FOOD",
+                date: "Brunch Plates",
+                photo: "assets/photo_food.jpg",
+                caption: "You went from a brunch is a waste of money to let's have brunch guy. I love you<3"
+            },
+            vinyl: {
+                title: "MUSIC",
+                date: "Our Favourite Songs",
+                photo: "assets/photo_vinyl.jpg",
+                caption: "I like that we have the same taste in music and always make up our own songs"
+            },
+            ticket: {
+                title: "PLANE TICKET",
+                date: "Trips & Getaways",
+                photo: "assets/photo_ticket.jpg",
+                caption: "I really like travelling with you and being adventurous!"
+            },
+            camera: {
+                title: "CAMERA",
+                date: "Captured Moments",
+                photo: "assets/photo_camera.jpg",
+                caption: "I hope that we can continue to take many pictures and photo strips in years to come!"
+            },
+            books: {
+                title: "BOOKS",
+                date: "Learning Together",
+                photo: "assets/photo_books.jpg",
+                caption: "Thank you for buying us a kobo so we can read and learn new things together."
+            },
+            shoes: {
+                title: "RUNNING SHOES",
+                date: "Being active and healthy together",
+                photo: "assets/photo_shoes.jpg",
+                caption: "I love exercising with you, whether its running or slow walks along Singapore River."
+            }
+        };
+
+        /* ==========================================================================
+           NAVIGATION & INTERACTION LOGIC (NO NEED TO EDIT BELOW UNLESS CUSTOMIZING)
+           ========================================================================== */
+
+        const collectedItems = new Set();
+
+        function switchScene(sceneName) {
+            closeModal();
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(s => s.classList.remove('active'));
+
+            const targetScene = document.getElementById(`scene-${sceneName}`);
+            if (targetScene) targetScene.classList.add('active');
+
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('active'));
+
+            const btnIndex = ['intro', 'map', 'room', 'letter'].indexOf(sceneName);
+            if (btnIndex !== -1 && navBtns[btnIndex]) {
+                navBtns[btnIndex].classList.add('active');
+            }
+        }
+
+        function openScrapbook(index) {
+            const data = TIMELINE_DATA[index];
+            if (!data) return;
+
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-date').innerText = data.date;
+            document.getElementById('modal-caption').innerText = data.caption;
+
+            const imgEl = document.getElementById('modal-img');
+            imgEl.src = data.photo;
+            imgEl.onerror = function() {
+                this.src = `https://placehold.co/600x350/181c33/ffd54f?text=${encodeURIComponent(data.title)}`;
+            };
+
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function clickRoomItem(key) {
+            const itemData = ROOM_ITEMS[key];
+            if (!itemData) return;
+
+            collectedItems.add(key);
+            const itemElement = document.getElementById(`item-${key}`);
+            if (itemElement) itemElement.classList.add('collected');
+
+            document.getElementById('found-count').innerText = collectedItems.size;
+
+            if (collectedItems.size === 6) {
+                document.getElementById('room-to-letter-btn').style.display = 'inline-block';
+            }
+
+            document.getElementById('modal-title').innerText = itemData.title;
+            document.getElementById('modal-date').innerText = itemData.date;
+            document.getElementById('modal-caption').innerText = itemData.caption;
+
+            const imgEl = document.getElementById('modal-img');
+            imgEl.src = itemData.photo;
+            imgEl.onerror = function() {
+                this.src = `https://placehold.co/600x350/181c33/ff4081?text=${encodeURIComponent(itemData.title)}`;
+            };
+
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
